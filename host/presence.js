@@ -26,11 +26,11 @@ function stringsFor(language) {
   return STRINGS[code] ?? STRINGS[DEFAULT_LANGUAGE];
 }
 
-function buildActivity({ session, avg1, avg2, last, language }, startedAt) {
+function buildActivity({ event, avg1, avg2, last, language }, startedAt) {
   const lastTime = formatTime(last);
   const strings = stringsFor(language);
   const averages = `${text(avg1, 'ao5: -')} • ${text(avg2, 'ao12: -')}`;
-  const name = typeof session === 'string' ? session.trim() : '';
+  const name = typeof event === 'string' ? event.trim() : '';
   return {
     details: (name ? `${name} • ${averages}` : averages).slice(0, MAX_LEN),
     state: lastTime ? strings.last(lastTime) : strings.empty,
